@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carte de Prix - APRÈS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 2rem;
+    }
+
+    /* ===== COMPOSANT CARTE DE PRIX ===== */
+    .pricing {
+      width: 300px;
+      background-color: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pricing:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .pricing.popular {
+      border: 2px solid #534ab7;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #534ab7;
+      color: white;
+      font-size: 11px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #111;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 700;
+      color: #534ab7;
+      margin-bottom: 4px;
+    }
+
+    .price span {
+      font-size: 15px;
+      font-weight: 400;
+      color: #888;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .features li {
+      padding: 8px 4px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #444;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #3b6d11;
+      font-weight: bold;
+    }
+
+    /* CORRECTION BUG : cursor + border-radius + width 100% */
+    .btn {
+      width: 100%;
+      background: #534ab7;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #3c3489;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cards"></div>
+
+  <script>
+    /*
+     * COMPOSANT RÉUTILISABLE : creerCarte(titre, prix, periode, caracteristiques, populaire)
+     *
+     * PROMPT IA UTILISÉ (Cursor) :
+     * "Ce code HTML a deux bogues : la balise </h2> est mal fermée (écrite <h2>)
+     *  et le bouton n'a ni cursor:pointer ni border-radius, il n'est pas cliquable
+     *  visuellement. Corrige ces bogues et transforme la carte en une fonction
+     *  JavaScript réutilisable creerCarte(titre, prix, periode, caracteristiques, populaire)
+     *  qui génère dynamiquement le HTML de la carte."
+     */
+
+    const forfaits = [
+      {
+        titre: "Forfait de base",
+        prix: "9,99 $",
+        periode: "/mois",
+        caracteristiques: [
+          "1 Go de stockage",
+          "Assistance de base",
+          "Toutes les fonctionnalités principales"
+        ],
+        populaire: false
+      },
+      {
+        titre: "Forfait Pro",
+        prix: "19,99 $",
+        periode: "/mois",
+        caracteristiques: [
+          "50 Go de stockage",
+          "Assistance prioritaire",
+          "Fonctionnalités avancées",
+          "Rapports mensuels"
+        ],
+        populaire: true
+      },
+      {
+        titre: "Forfait Entreprise",
+        prix: "49,99 $",
+        periode: "/mois",
+        caracteristiques: [
+          "Stockage illimité",
+          "Assistance 24h/24",
+          "Toutes les fonctionnalités",
+          "API dédiée",
+          "Tableau de bord admin"
+        ],
+        populaire: false
+      }
+    ];
+
+    function creerCarte(titre, prix, periode, caracteristiques, populaire) {
+      const liItems = caracteristiques.map(c => `<li>${c}</li>`).join('');
+      const badgeHTML = populaire ? `<div class="badge">Le plus populaire</div>` : '';
+      return `
+        <div class="pricing ${populaire ? 'popular' : ''}">
+          ${badgeHTML}
+          <h2 class="title">${titre}</h2>
+          <p class="price">${prix}<span>${periode}</span></p>
+          <p class="subtitle">Sans engagement</p>
+          <ul class="features">${liItems}</ul>
+          <button class="btn">Démarrer l'essai</button>
+        </div>
+      `;
+    }
+
+    const container = document.getElementById('cards');
+    container.style.cssText = 'display:flex; gap:24px; flex-wrap:wrap; justify-content:center;';
+    forfaits.forEach(f => {
+      container.innerHTML += creerCarte(f.titre, f.prix, f.periode, f.caracteristiques, f.populaire);
+    });
+  </script>
+
+</body>
+</html>
